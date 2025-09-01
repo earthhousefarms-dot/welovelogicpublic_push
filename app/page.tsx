@@ -1,103 +1,179 @@
-import Image from "next/image";
+'use client';
+
+import { useState, useEffect } from 'react';
+import HeroSection from '@/components/HeroSection';
+import AdaptiveLearning from '@/components/AdaptiveLearning';
+import LogicPlayground from '@/components/LogicPlayground';
+import GreekPhilosophers from '@/components/GreekPhilosophers';
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [activeView, setActiveView] = useState('home');
+  const [userLevel, setUserLevel] = useState(1);
+  const [learningPath, setLearningPath] = useState('socratic');
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      setMousePos({ x: e.clientX, y: e.clientY });
+    };
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
+
+  return (
+    <main className="min-h-screen bg-black text-white overflow-hidden">
+      {/* Animated Background */}
+      <div className="fixed inset-0 z-0">
+        <div className="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-black to-blue-900/20" />
+        
+        {/* Dynamic Gradient that follows mouse */}
+        <div 
+          className="absolute w-[800px] h-[800px] rounded-full opacity-20 pointer-events-none"
+          style={{
+            background: 'radial-gradient(circle, rgba(139,92,246,0.3) 0%, transparent 70%)',
+            left: mousePos.x - 400,
+            top: mousePos.y - 400,
+            transform: 'translate(0, 0)',
+            transition: 'all 0.3s ease-out'
+          }}
+        />
+        
+        {/* Greek Pattern Overlay */}
+        <svg className="absolute inset-0 w-full h-full opacity-5">
+          <pattern id="greek-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+            <path d="M0,50 L25,25 L50,50 L75,25 L100,50" stroke="white" strokeWidth="0.5" fill="none" />
+            <circle cx="50" cy="50" r="20" stroke="white" strokeWidth="0.5" fill="none" />
+          </pattern>
+          <rect width="100%" height="100%" fill="url(#greek-pattern)" />
+        </svg>
+        
+        {/* Floating Particles */}
+        <div className="particles">
+          {[...Array(30)].map((_, i) => (
+            <div
+              key={i}
+              className="absolute w-1 h-1 bg-blue-400/30 rounded-full animate-float"
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+                animationDelay: `${Math.random() * 10}s`,
+                animationDuration: `${15 + Math.random() * 20}s`
+              }}
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+          ))}
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+      </div>
+
+      {/* Navigation */}
+      <nav className="relative z-50 flex justify-between items-center p-6 border-b border-white/10 backdrop-blur-md bg-black/30">
+        <div className="flex items-center gap-3">
+          <div className="relative group">
+            <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-purple-600 blur-lg opacity-50 group-hover:opacity-75 transition" />
+            <div className="relative bg-black/50 p-3 rounded-xl border border-white/20">
+              <span className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-purple-600 bg-clip-text text-transparent">
+                λόγος
+              </span>
+            </div>
+          </div>
+          <div>
+            <h1 className="text-xl font-light tracking-wider">WeLoveLogic</h1>
+            <p className="text-xs text-gray-400">Ancient Wisdom • Modern Mastery</p>
+          </div>
+        </div>
+        
+        <div className="flex items-center gap-6">
+          <button 
+            onClick={() => setActiveView('home')}
+            className={`px-4 py-2 rounded-lg transition ${
+              activeView === 'home' 
+                ? 'bg-white/10 border border-white/20' 
+                : 'hover:bg-white/5'
+            }`}
+          >
+            Home
+          </button>
+          <button 
+            onClick={() => setActiveView('learn')}
+            className={`px-4 py-2 rounded-lg transition ${
+              activeView === 'learn'
+                ? 'bg-gradient-to-r from-cyan-500 to-purple-600'
+                : 'bg-white/5 hover:bg-white/10 border border-white/10'
+            }`}
+          >
+            Start Learning
+          </button>
+          <button 
+            onClick={() => setActiveView('playground')}
+            className={`px-4 py-2 rounded-lg transition ${
+              activeView === 'playground'
+                ? 'bg-gradient-to-r from-cyan-500 to-purple-600'
+                : 'bg-white/5 hover:bg-white/10 border border-white/10'
+            }`}
+          >
+            Logic Playground
+          </button>
+          <div className="relative group">
+            <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-blue-500 blur-md opacity-50 group-hover:opacity-75 transition" />
+            <div className="relative w-10 h-10 rounded-full bg-gradient-to-r from-green-400 to-blue-500 flex items-center justify-center">
+              <span className="text-xs font-bold">L{userLevel}</span>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Main Content */}
+      <div className="relative z-10">
+        {activeView === 'home' && (
+          <>
+            <HeroSection onStart={() => setActiveView('learn')} />
+            <GreekPhilosophers />
+          </>
+        )}
+        
+        {activeView === 'learn' && (
+          <AdaptiveLearning 
+            userLevel={userLevel}
+            setUserLevel={setUserLevel}
+            learningPath={learningPath}
+            setLearningPath={setLearningPath}
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+        )}
+        
+        {activeView === 'playground' && (
+          <LogicPlayground userLevel={userLevel} />
+        )}
+      </div>
+
+      {/* Floating AI Assistant - Athena */}
+      <div className="fixed bottom-6 right-6 z-50">
+        <div className="relative group">
+          <div className="absolute inset-0 bg-gradient-to-r from-purple-500 to-pink-500 blur-xl opacity-50 animate-pulse" />
+          <button className="relative bg-black/80 backdrop-blur-md p-4 rounded-2xl border border-white/20 hover:border-white/40 transition-all hover:scale-105">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center animate-pulse">
+                <span className="text-xl">🦉</span>
+              </div>
+              <div className="text-left">
+                <p className="text-sm font-semibold">Athena AI</p>
+                <p className="text-xs text-gray-400">Your Logic Guide</p>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <style jsx>{`
+        @keyframes float {
+          0%, 100% { transform: translateY(0) translateX(0); }
+          25% { transform: translateY(-20px) translateX(10px); }
+          50% { transform: translateY(10px) translateX(-10px); }
+          75% { transform: translateY(-10px) translateX(20px); }
+        }
+        
+        .animate-float {
+          animation: float linear infinite;
+        }
+      `}</style>
+    </main>
   );
 }
